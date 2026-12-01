@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packaging Ocean Freight CBM, DIM Weight &amp; Paperboard GSM Calculator | TT Packing</title>
+  <meta name="description" content="Free B2B packaging engineering calculator: compare collapsible magnetic rigid box vs setup box 40ft HQ freight savings, calculate UPS/FedEx DIM weight, and convert paperboard GSM to PT caliper.">
+  <style>
+    :root { --bg:#F8FAFC; --card:#FFFFFF; --ink:#0F172A; --muted:#475569; --accent:#1B4332; --accent2:#2D6A4F; --border:#E2E8F0; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    header { background:#0F172A; color:#fff; padding:32px 20px; text-align:center; }
+    header h1 { margin:0 0 8px; font-size:1.75rem; font-weight:800; }
+    header p { margin:0 auto; max-width:740px; color:#CBD5E1; font-size:0.95rem; }
+    .wrap { max-width:960px; margin:28px auto 56px; padding:0 18px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:22px; }
+    .tab { border:1.5px solid var(--border); background:#fff; color:#334155; padding:10px 18px; border-radius:999px; font-weight:700; font-size:0.9rem; cursor:pointer; }
+    .tab.active { background:var(--accent2); border-color:var(--accent2); color:#fff; }
+    .panel { display:none; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px; box-shadow:0 8px 24px -12px rgba(15,23,42,.08); }
+    .panel.active { display:block; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:20px; }
+    label { display:block; font-size:0.82rem; font-weight:700; color:#334155; margin-bottom:6px; }
+    input, select { width:100%; padding:10px 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:0.95rem; }
+    .results { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; margin-top:18px; }
+    .stat { background:#F0FDF4; border:1px solid #BBF7D0; border-radius:12px; padding:16px; }
+    .stat.warn { background:#FFF7ED; border-color:#FED7AA; }
+    .stat-k { font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:#166534; }
+    .stat.warn .stat-k { color:#9A3412; }
+    .stat-v { font-size:1.45rem; font-weight:800; color:#0F172A; margin-top:4px; }
+    .stat-sub { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+    .cta { margin-top:22px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.88rem; color:var(--muted); }
+    .cta a { display:inline-block; background:var(--accent2); color:#fff; text-decoration:none; font-weight:700; padding:10px 18px; border-radius:999px; }
+    footer { text-align:center; padding:24px 16px; color:#64748B; font-size:0.82rem; }
+    footer a { color:var(--accent2); font-weight:600; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Packaging Freight CBM, DIM Weight &amp; GSM/PT Calculator</h1>
+    <p>Open-source B2B structural &amp; logistics calculators maintained by TT Packing Group (Paper &amp; Box Division). Estimate collapsible rigid box ocean freight savings, carrier DIM surcharges, and paperboard caliper equivalents.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('cbm', this)">1. Collapsible Rigid Freight CBM</button>
+      <button class="tab" onclick="showTab('dim', this)">2. UPS / FedEx / DHL DIM Weight</button>
+      <button class="tab" onclick="showTab('gsm', this)">3. Paperboard GSM &harr; PT Converter</button>
+    </div>
+
+    <!-- Calculator 1: Collapsible vs Setup Rigid Box Ocean Freight -->
+    <section id="tab-cbm" class="panel active">
+      <h2 style="margin-top:0;">Collapsible Magnetic Box vs. Traditional Setup Rigid Box (40ft HQ)</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-top:-6px;">Enter your rigid box exterior dimensions (mm) and target ocean container freight rate to quantify flat-pack CBM and unit cost savings.</p>
+      <div class="grid">
+        <div><label>Box Length (mm)</label><input id="cL" type="number" value="260" oninput="calcCbm()"></div>
+        <div><label>Box Width (mm)</label><input id="cW" type="number" value="200" oninput="calcCbm()"></div>
+        <div><label>Box Height (mm)</label><input id="cH" type="number" value="90" oninput="calcCbm()"></div>
+        <div><label>Order Quantity (pcs)</label><input id="cQty" type="number" value="10000" oninput="calcCbm()"></div>
+        <div><label>40ft HQ Freight Rate (USD)</label><input id="cRate" type="number" value="4800" oninput="calcCbm()"></div>
+      </div>
+      <div class="results">
+        <div class="stat warn"><div class="stat-k">Setup Rigid Volume</div><div class="stat-v" id="rSetupCbm">—</div><div class="stat-sub" id="rSetupUnit">—</div></div>
+        <div class="stat"><div class="stat-k">Flat-Pack Collapsible Volume</div><div class="stat-v" id="rFlatCbm">—</div><div class="stat-sub" id="rFlatUnit">—</div></div>
+        <div class="stat"><div class="stat-k">Volume &amp; Freight Reduction</div><div class="stat-v" id="rSavePct">—</div><div class="stat-sub" id="rSaveUsd">—</div></div>
+      </div>
+      <div class="cta">
+        <span>Need custom 1200–1500 gsm V-grooved flat-pack samples &amp; 12-hour CAD dielines?</span>
+        <a href="https://box.ttpacking.com/solutions/fold-boxes" target="_blank" rel="noopener">Explore Collapsible Fold Boxes &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Calculator 2: DIM Weight -->
+    <section id="tab-dim" class="panel">
+      <h2 style="margin-top:0;">E-Commerce Mailer Box DIM Weight Calculator (2026 Carrier Rounding)</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-top:-6px;">Carriers round fractional inches <strong>up</strong> to the next whole inch before dividing by 139 (US UPS/FedEx) or 5000 cm&sup3;/kg (DHL International).</p>
+      <div class="grid">
+        <div><label>Mailer Length (inches)</label><input id="dL" type="number" step="0.1" value="9.2" oninput="calcDim()"></div>
+        <div><label>Mailer Width (inches)</label><input id="dW" type="number" step="0.1" value="7.2" oninput="calcDim()"></div>
+        <div><label>Mailer Height (inches)</label><input id="dH" type="number" step="0.1" value="4.2" oninput="calcDim()"></div>
+        <div><label>Actual Packed Weight (lbs)</label><input id="dActual" type="number" step="0.1" value="1.4" oninput="calcDim()"></div>
+      </div>
+      <div class="results">
+        <div class="stat warn"><div class="stat-k">Carrier Rounded Size</div><div class="stat-v" id="rRound">—</div><div class="stat-sub">Whole-inch ceil rounding</div></div>
+        <div class="stat warn"><div class="stat-k">Billable DIM Weight (÷139)</div><div class="stat-v" id="rDimLb">—</div><div class="stat-sub" id="rDimNote">—</div></div>
+        <div class="stat"><div class="stat-k">Right-Sizing Tip</div><div class="stat-v" id="rDimTip">—</div><div class="stat-sub">Shaving fractional overshoot drops 1–2 lbs</div></div>
+      </div>
+      <div class="cta">
+        <span>Right-size your E-Flute / B-Flute FEFCO 0427 mailers to eliminate phantom air charges.</span>
+        <a href="https://box.ttpacking.com/solutions/corrugated-mailers" target="_blank" rel="noopener">Custom Corrugated Mailer Specs &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Calculator 3: GSM <-> PT -->
+    <section id="tab-gsm" class="panel">
+      <h2 style="margin-top:0;">Paperboard GSM &harr; PT Caliper &amp; Thickness Converter</h2>
+      <div class="grid">
+        <div>
+          <label>Board Grade</label>
+          <select id="gGrade" onchange="calcGsm()">
+            <option value="0.00128">Virgin SBS (C1S / C2S)</option>
+            <option value="0.00158">FBB / GC1 Ivory Board (High Bulk)</option>
+            <option value="0.00136">CCNB (GD2 Recycled Grey Back)</option>
+            <option value="0.00142">Virgin Unbleached Kraft</option>
+            <option value="0.00155">High-Density Rigid Greyboard</option>
+          </select>
+        </div>
+        <div><label>Paperboard Weight (gsm)</label><input id="gVal" type="number" value="350" oninput="calcGsm()"></div>
+      </div>
+      <div class="results">
+        <div class="stat"><div class="stat-k">Estimated Thickness (mm)</div><div class="stat-v" id="rMm">—</div><div class="stat-sub">Mill tolerance ±5%</div></div>
+        <div class="stat"><div class="stat-k">US Caliper (pt / mil)</div><div class="stat-v" id="rPt">—</div><div class="stat-sub">1 pt = 0.001 in = 0.0254 mm</div></div>
+        <div class="stat"><div class="stat-k">Recommended Box Format</div><div class="stat-v" id="rRec">—</div><div class="stat-sub">Based on board rigidity</div></div>
+      </div>
+      <div class="cta">
+        <span>Need physical paperboard swatch books (SBS, FBB, CCNB, Kraft, Greyboard)?</span>
+        <a href="https://box.ttpacking.com/solutions/folding-cartons" target="_blank" rel="noopener">Explore Folding Carton Boards &rarr;</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Open-source MIT tool by <a href="https://box.ttpacking.com/" target="_blank" rel="noopener">TT Packing — Paper &amp; Box Division</a> &bull;
+    <a href="https://ttpacking.com/" target="_blank" rel="noopener">Flexible Packaging Division</a> &bull;
+    <a href="https://github.com/ttpacking" target="_blank" rel="noopener">GitHub Organization</a>
+  </footer>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function calcCbm() {
+      const L = +document.getElementById('cL').value || 0;
+      const W = +document.getElementById('cW').value || 0;
+      const H = +document.getElementById('cH').value || 0;
+      const qty = +document.getElementById('cQty').value || 0;
+      const rate = +document.getElementById('cRate').value || 0;
+      const setupUnitCbm = ((L + 6) * (W + 6) * (H + 6)) / 1e9;
+      const flatThickness = Math.max(12, Math.min(20, H * 0.16));
+      const flatUnitCbm = ((L + 8) * (W + 8) * flatThickness) / 1e9;
+      const setupTotal = setupUnitCbm * qty * 1.08;
+      const flatTotal = flatUnitCbm * qty * 1.08;
+      const cbmRate = rate / 68;
+      const savePct = setupTotal > 0 ? ((1 - flatTotal / setupTotal) * 100) : 0;
+      const saveUsd = (setupTotal - flatTotal) * cbmRate;
+      document.getElementById('rSetupCbm').innerText = setupTotal.toFixed(1) + ' CBM';
+      document.getElementById('rSetupUnit').innerText = '$' + ((setupTotal * cbmRate) / Math.max(1, qty)).toFixed(2) + ' freight / box';
+      document.getElementById('rFlatCbm').innerText = flatTotal.toFixed(1) + ' CBM';
+      document.getElementById('rFlatUnit').innerText = '$' + ((flatTotal * cbmRate) / Math.max(1, qty)).toFixed(2) + ' freight / box';
+      document.getElementById('rSavePct').innerText = '-' + savePct.toFixed(1) + '% CBM';
+      document.getElementById('rSaveUsd').innerText = 'Saves ~$' + Math.round(saveUsd).toLocaleString() + ' total freight';
+    }
+    function calcDim() {
+      const L = Math.ceil(+document.getElementById('dL').value || 0);
+      const W = Math.ceil(+document.getElementById('dW').value || 0);
+      const H = Math.ceil(+document.getElementById('dH').value || 0);
+      const actual = +document.getElementById('dActual').value || 0;
+      const dimLb = Math.ceil((L * W * H) / 139);
+      const billable = Math.max(Math.ceil(actual), dimLb);
+      document.getElementById('rRound').innerText = L + '" × ' + W + '" × ' + H + '"';
+      document.getElementById('rDimLb').innerText = billable + ' lbs';
+      document.getElementById('rDimNote').innerText = dimLb > actual ? ('Paying for +' + (dimLb - actual).toFixed(1) + ' lbs phantom air') : 'Billed by actual weight';
+      const optL = Math.max(1, Math.floor(+document.getElementById('dL').value || 1));
+      const optW = Math.max(1, Math.floor(+document.getElementById('dW').value || 1));
+      const optH = Math.max(1, Math.floor(+document.getElementById('dH').value || 1));
+      const optDim = Math.ceil((optL * optW * optH) / 139);
+      document.getElementById('rDimTip').innerText = optDim < dimLb ? ('Target ' + optL + '"×' + optW + '"×' + optH + '" → ' + optDim + ' lbs') : 'Already well right-sized';
+    }
+    function calcGsm() {
+      const factor = +document.getElementById('gGrade').value;
+      const gsm = +document.getElementById('gVal').value || 0;
+      const mm = gsm * factor;
+      const pt = mm / 0.0254;
+      document.getElementById('rMm').innerText = mm.toFixed(2) + ' mm';
+      document.getElementById('rPt').innerText = pt.toFixed(1) + ' pt';
+      document.getElementById('rRec').innerText = gsm >= 900 ? 'Rigid / Collapsible Box' : (gsm >= 350 ? 'Heavy Folding Carton' : 'Standard Retail Carton');
+    }
+    calcCbm(); calcDim(); calcGsm();
+  </script>
+</body>
+</html>
